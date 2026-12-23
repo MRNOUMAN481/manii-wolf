@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="MANII WOLF — Official links and community.">
+  <title>MANII WOLF | Official Link Zone</title>
+  <style>
+    :root {
+      --bg: #090909;
+      --panel: #141414;
+      --panel2: #1b1b1b;
+      --gold: #d8b45a;
+      --gold2: #f4df9a;
+      --text: #f7f4ec;
+      --muted: #aaa49a;
+      --line: rgba(216,180,90,.24);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(216,180,90,.18), transparent 42%),
+        radial-gradient(circle at 5% 60%, rgba(216,180,90,.06), transparent 28%),
+        var(--bg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 24px 16px 40px;
+    }
+    .wrap { width: min(100%, 520px); margin: 0 auto; }
+    .topline { display:flex; justify-content:center; align-items:center; gap:8px; color:var(--gold); font-size:11px; letter-spacing:3px; text-transform:uppercase; }
+    .topline:before, .topline:after { content:""; height:1px; width:34px; background:var(--line); }
+    .hero { text-align:center; padding:30px 12px 24px; }
+    .emblem {
+      width:88px; height:88px; margin:0 auto 17px; border-radius:50%;
+      display:grid; place-items:center; border:1px solid var(--gold);
+      background:linear-gradient(145deg,#282116,#090909 70%);
+      box-shadow:0 0 0 7px rgba(216,180,90,.05), 0 12px 38px rgba(0,0,0,.55);
+      font-size:39px;
+    }
+    h1 { margin:0; color:var(--gold2); font-size:clamp(32px,9vw,46px); letter-spacing:4px; line-height:1.08; font-weight:900; }
+    .subtitle { margin:11px 0 0; color:var(--muted); letter-spacing:2.2px; font-size:11px; text-transform:uppercase; }
+    .intro { max-width:340px; margin:17px auto 0; color:#c8c1b4; font-size:14px; line-height:1.6; }
+    .section-title { display:flex; align-items:center; gap:12px; margin:24px 2px 13px; color:var(--gold2); font-size:12px; letter-spacing:2px; text-transform:uppercase; }
+    .section-title:after { content:""; height:1px; flex:1; background:var(--line); }
+    .links { display:grid; gap:11px; }
+    .link {
+      display:flex; align-items:center; gap:13px; min-height:66px; padding:12px 15px;
+      text-decoration:none; color:var(--text); border:1px solid var(--line); border-radius:16px;
+      background:linear-gradient(110deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+      box-shadow:0 8px 24px rgba(0,0,0,.18); transition:transform .18s ease,border-color .18s ease,background .18s ease;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .link:active { transform:scale(.985); }
+    .link:hover { border-color:rgba(244,223,154,.65); background:rgba(216,180,90,.09); }
+    .ico { width:40px; height:40px; flex:0 0 40px; display:grid; place-items:center; border-radius:12px; background:rgba(216,180,90,.12); color:var(--gold2); font-size:20px; }
+    .copy { min-width:0; flex:1; }
+    .name { display:block; font-size:14px; font-weight:750; letter-spacing:.2px; }
+    .hint { display:block; margin-top:3px; color:var(--muted); font-size:11px; }
+    .arrow { color:var(--gold); font-size:19px; }
+    .profile {
+      margin-top:23px; padding:17px; border:1px solid var(--line); border-radius:18px;
+      background:linear-gradient(145deg,rgba(216,180,90,.10),rgba(255,255,255,.02));
+      text-align:center;
+    }
+    .profile strong { color:var(--gold2); letter-spacing:1.5px; font-size:12px; }
+    .profile p { color:var(--muted); margin:7px 0 0; font-size:12px; line-height:1.6; }
+    footer { text-align:center; color:#777168; font-size:10px; letter-spacing:1.5px; margin-top:27px; }
+    footer span { color:var(--gold); }
+    @media (min-width:520px) { body { padding-top:38px; } .hero { padding-top:38px; } }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topline">Official Link Zone</div>
+    <header class="hero">
+      <div class="emblem" aria-hidden="true">🐺</div>
+      <h1>MANII WOLF</h1>
+      <p class="subtitle">Official Digital Identity</p>
+      <p class="intro">Welcome to my official space. Connect with me and explore all my important links in one place.</p>
+    </header>
+
+    <div class="section-title">Connect with me</div>
+    <nav class="links" aria-label="Social links">
+      <!-- Replace the # in each href with your real link. -->
+      <a class="link" href="#" target="_blank" rel="noopener"><span class="ico">📢</span><span class="copy"><span class="name">WhatsApp Channel</span><span class="hint">Join the official updates</span></span><span class="arrow">›</span></a>
+      <a class="link" href="#" target="_blank" rel="noopener"><span class="ico">💬</span><span class="copy"><span class="name">WhatsApp Contact</span><span class="hint">Message me directly</span></span><span class="arrow">›</span></a>
+      <a class="link" href="#" target="_blank" rel="noopener"><span class="ico">📸</span><span class="copy"><span class="name">Instagram</span><span class="hint">Follow my profile</span></span><span class="arrow">›</span></a>
+      <a class="link" href="#" target="_blank" rel="noopener"><span class="ico">🎵</span><span class="copy"><span class="name">TikTok</span><span class="hint">Watch my videos</span></span><span class="arrow">›</span></a>
+      <a class="link" href="#" target="_blank" rel="noopener"><span class="ico">🤖</span><span class="copy"><span class="name">My WhatsApp Bot</span><span class="hint">Explore the bot</span></span><span class="arrow">›</span></a>
+      <a class="link" href="#" target="_blank" rel="noopener"><span class="ico">✉️</span><span class="copy"><span class="name">Email</span><span class="hint">Business and other inquiries</span></span><span class="arrow">›</span></a>
+    </nav>
+
+    <section class="profile">
+      <strong>🐺 THE WOLF IDENTITY</strong>
+      <p>One name. One identity. All official links — together in one place.</p>
+    </section>
+    <footer>© <span id="year"></span> MANII WOLF · ALL RIGHTS RESERVED</footer>
+  </main>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
