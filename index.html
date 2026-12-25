@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<meta name="description" content="MANII WOLF Official WhatsApp Group Links">
-<title>MANII WOLF | Official Link Zone</title>
+<meta name="description" content="MANII WOLF WhatsApp Group Links">
+<title>𓆩 MANII WOLF 𓆪</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -18,103 +18,98 @@
   --text:#f5f5f5;
   --muted:#999;
 }
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
 body {
   margin:0;
-  padding:20px;
+  padding:16px;
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
 }
-.container {
-  width:100%;
-  max-width:850px;
-  margin:auto;
-}
+.container {max-width:850px;width:100%;margin:auto}
 header {
   text-align:center;
-  padding:35px 10px;
+  padding:38px 8px 30px;
 }
 .logo {
   color:var(--gold);
-  font-size:35px;
-  font-weight:900;
-  letter-spacing:3px;
+  font-size:clamp(27px,7vw,43px);
+  font-weight:1000;
+  letter-spacing:2px;
+  text-shadow:0 0 16px #d6ad5570;
+}
+.crown {
+  font-size:23px;
+  margin:12px 0;
 }
 .tagline {
-  color:var(--muted);
-  margin-top:10px;
+  color:#aaa;
+  letter-spacing:3px;
+  font-size:12px;
 }
 .panel {
-  background:var(--card);
-  border:1px solid #333;
-  border-radius:14px;
+  background:linear-gradient(145deg,#191919,#101010);
+  border:1px solid #393026;
+  border-radius:16px;
   padding:20px;
   margin-bottom:20px;
+  box-shadow:0 5px 25px #0008;
 }
-h2 {
-  color:var(--gold);
-  font-size:19px;
-  margin-top:0;
-}
+h2 {color:var(--gold);font-size:19px;margin-top:0}
 input {
   width:100%;
-  padding:13px;
+  padding:14px;
   margin:7px 0;
   border:1px solid #444;
-  border-radius:8px;
+  border-radius:9px;
   background:#090909;
   color:white;
   outline:none;
 }
-button {
+input:focus {border-color:var(--gold)}
+button,.channel-btn {
+  display:inline-block;
   background:var(--gold);
   color:#111;
   border:0;
-  border-radius:8px;
-  padding:13px 18px;
+  border-radius:9px;
+  padding:13px 17px;
   font-weight:bold;
   cursor:pointer;
+  text-decoration:none;
+  text-align:center;
 }
-button:hover { opacity:.85; }
-button:disabled { opacity:.45; cursor:not-allowed; }
-.submit-btn { width:100%; margin-top:10px; }
-#message {
-  font-size:14px;
-  margin-top:12px;
-  color:var(--gold);
-}
-.search { margin-bottom:15px; }
+button:disabled {opacity:.5}
+.submit-btn {width:100%;margin-top:10px}
+.channel-btn {margin-top:18px}
+#message {font-size:14px;margin-top:12px;color:var(--gold)}
+.search {margin-bottom:15px}
 .link-card {
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:12px;
   background:#101010;
-  border:1px solid #292929;
-  border-radius:10px;
+  border:1px solid #393026;
+  border-radius:12px;
   padding:15px;
   margin:10px 0;
 }
-.link-info { min-width:0; }
+.link-info {min-width:0}
 .link-name {
   color:var(--gold);
   font-weight:bold;
   overflow-wrap:anywhere;
 }
-.link-category {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:6px;
-}
+.link-category {color:var(--muted);font-size:12px;margin-top:6px}
 .open-link {
-  text-decoration:none;
   background:var(--gold);
   color:#111;
-  padding:9px 13px;
+  padding:10px 13px;
   border-radius:7px;
-  font-size:13px;
+  font-size:12px;
   font-weight:bold;
+  text-decoration:none;
   white-space:nowrap;
 }
 #pagination {
@@ -124,7 +119,24 @@ button:disabled { opacity:.45; cursor:not-allowed; }
   gap:12px;
   margin-top:18px;
 }
-#pageInfo { color:var(--muted); font-size:13px; }
+#pageInfo {color:var(--muted);font-size:13px}
+#postBox {
+  display:none;
+  margin-top:15px;
+  padding:15px;
+  background:#090909;
+  border:1px dashed var(--gold);
+  border-radius:10px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:1.7;
+}
+.post-actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
 footer {
   text-align:center;
   color:#777;
@@ -132,9 +144,8 @@ footer {
   padding:25px 0;
 }
 @media(max-width:480px) {
-  body { padding:12px; }
-  .logo { font-size:27px; }
-  .link-card { align-items:flex-start; }
+  body {padding:12px}
+  .link-card {align-items:flex-start}
 }
 </style>
 </head>
@@ -143,8 +154,15 @@ footer {
 <div class="container">
 
 <header>
-  <div class="logo">🐺 MANII WOLF</div>
-  <div class="tagline">OFFICIAL WHATSAPP GROUP LINKS</div>
+  <div class="logo">𓆩 MANII WOLF 𓆪</div>
+  <div class="crown">👑 🐺 🔥 👑</div>
+  <div class="tagline">OFFICIAL WHATSAPP LINK ZONE</div>
+
+  <a class="channel-btn"
+     href="https://whatsapp.com/channel/0029VbEtKyKGOj9wFZyWjL0f"
+     target="_blank" rel="noopener noreferrer">
+     📢 JOIN OFFICIAL CHANNEL
+  </a>
 </header>
 
 <section class="panel">
@@ -158,18 +176,29 @@ footer {
       placeholder="https://chat.whatsapp.com/..." required>
 
     <button class="submit-btn" id="submitBtn" type="submit">
-      SUBMIT GROUP
+      🐺 SUBMIT GROUP
     </button>
   </form>
 
   <div id="message"></div>
+
+  <div id="postBox"></div>
+
+  <div class="post-actions" id="postActions" style="display:none">
+    <button type="button" id="copyPost">📋 COPY POST</button>
+    <a class="channel-btn"
+       href="https://whatsapp.com/channel/0029VbEtKyKGOj9wFZyWjL0f"
+       target="_blank" rel="noopener noreferrer">
+       📢 OPEN CHANNEL
+    </a>
+  </div>
 </section>
 
 <section class="panel">
   <h2>🌐 WhatsApp Groups</h2>
 
   <input class="search" id="searchInput"
-    type="search" placeholder="Search groups...">
+    type="search" placeholder="🔎 Search groups...">
 
   <div id="linksList">Loading groups...</div>
 
@@ -181,7 +210,7 @@ footer {
 </section>
 
 <footer>
-  © 2026 MANII WOLF. All Rights Reserved.
+  🐺 © 2026 MANII WOLF. All Rights Reserved. 👑
 </footer>
 
 </div>
@@ -192,6 +221,9 @@ const SUPABASE_URL =
 
 const SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_2z5s3SZGOWRd_TwvuAe9eA_YmsmykMD";
+
+const CHANNEL_URL =
+  "https://whatsapp.com/channel/0029VbEtKyKGOj9wFZyWjL0f";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
@@ -205,6 +237,7 @@ const submitBtn = document.getElementById("submitBtn");
 
 let currentPage = 1;
 const perPage = 10;
+let latestPost = "";
 
 function isWhatsAppGroup(url) {
   try {
@@ -215,6 +248,22 @@ function isWhatsAppGroup(url) {
   } catch {
     return false;
   }
+}
+
+function makePost(name, url) {
+  return `𓆩👑 MANII WOLF 👑𓆪
+
+🐺 ${name}
+
+🔗 ${url}
+
+✨ SHARE YOUR LINK 🔗
+
+${location.origin}
+
+━━━━━━━━━━━━━━
+👑 MANII WOLF OFFICIAL CHANNEL
+${CHANNEL_URL}`;
 }
 
 async function loadLinks() {
@@ -231,14 +280,14 @@ async function loadLinks() {
     })
     .eq("status", "approved")
     .eq("category", "WhatsApp Groups")
-    .order("created_at", { ascending: false })
-    .range(from, to);
+    .order("created_at", {ascending:false})
+    .range(from,to);
 
   if (search) {
     query = query.ilike("name", `%${search}%`);
   }
 
-  const { data, error, count } = await query;
+  const {data,error,count} = await query;
 
   if (error) {
     linksList.textContent = "Unable to load groups. Please try again.";
@@ -252,6 +301,8 @@ async function loadLinks() {
     linksList.textContent = "No WhatsApp groups found.";
   } else {
     data.forEach(link => {
+      if (!isWhatsAppGroup(link.url)) return;
+
       const card = document.createElement("div");
       card.className = "link-card";
 
@@ -260,11 +311,11 @@ async function loadLinks() {
 
       const name = document.createElement("div");
       name.className = "link-name";
-      name.textContent = link.name;
+      name.textContent = "🐺 " + link.name;
 
       const category = document.createElement("div");
       category.className = "link-category";
-      category.textContent = "WhatsApp Group";
+      category.textContent = "👥 WhatsApp Group";
 
       const open = document.createElement("a");
       open.className = "open-link";
@@ -273,13 +324,13 @@ async function loadLinks() {
       open.target = "_blank";
       open.rel = "noopener noreferrer";
 
-      info.append(name, category);
-      card.append(info, open);
+      info.append(name,category);
+      card.append(info,open);
       linksList.appendChild(card);
     });
   }
 
-  const totalPages = Math.max(1, Math.ceil((count || 0) / perPage));
+  const totalPages = Math.max(1,Math.ceil((count || 0)/perPage));
 
   document.getElementById("pageInfo").textContent =
     `Page ${currentPage} of ${totalPages}`;
@@ -290,7 +341,7 @@ async function loadLinks() {
 }
 
 document.getElementById("linkForm").addEventListener(
-  "submit", async (event) => {
+  "submit", async event => {
     event.preventDefault();
 
     const name = document.getElementById("linkName").value.trim();
@@ -311,7 +362,7 @@ document.getElementById("linkForm").addEventListener(
     message.textContent = "Submitting group...";
 
     try {
-      const { error } = await supabaseClient
+      const {error} = await supabaseClient
         .from("links")
         .insert([{
           name,
@@ -321,14 +372,21 @@ document.getElementById("linkForm").addEventListener(
 
       if (error) {
         message.textContent = error.code === "23505"
-          ? "This group link has already been submitted."
+          ? "This group link already exists."
           : "Submission failed. Please try again.";
         console.error(error);
         return;
       }
 
+      latestPost = makePost(name,url);
+
+      const postBox = document.getElementById("postBox");
+      postBox.textContent = latestPost;
+      postBox.style.display = "block";
+      document.getElementById("postActions").style.display = "flex";
+
       message.textContent =
-        "Group added successfully! It is now available.";
+        "✅ Group added successfully! Copy its channel post below.";
 
       event.target.reset();
       currentPage = 1;
@@ -342,6 +400,15 @@ document.getElementById("linkForm").addEventListener(
     }
   }
 );
+
+document.getElementById("copyPost").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(latestPost);
+    message.textContent = "✅ Post copied! Open your channel and paste it.";
+  } catch {
+    message.textContent = "Copy unavailable. Please select and copy the post.";
+  }
+});
 
 searchInput.addEventListener("input", () => {
   currentPage = 1;
