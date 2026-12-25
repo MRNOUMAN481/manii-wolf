@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<meta name="description" content="MANII WOLF Official Link Zone">
+<meta name="description" content="MANII WOLF Official WhatsApp Group Links">
 <title>MANII WOLF | Official Link Zone</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -57,7 +57,7 @@ h2 {
   font-size:19px;
   margin-top:0;
 }
-input,select {
+input {
   width:100%;
   padding:13px;
   margin:7px 0;
@@ -77,15 +77,14 @@ button {
   cursor:pointer;
 }
 button:hover { opacity:.85; }
+button:disabled { opacity:.45; cursor:not-allowed; }
 .submit-btn { width:100%; margin-top:10px; }
 #message {
   font-size:14px;
   margin-top:12px;
   color:var(--gold);
 }
-.search {
-  margin-bottom:15px;
-}
+.search { margin-bottom:15px; }
 .link-card {
   display:flex;
   justify-content:space-between;
@@ -145,30 +144,21 @@ footer {
 
 <header>
   <div class="logo">🐺 MANII WOLF</div>
-  <div class="tagline">OFFICIAL PUBLIC LINK ZONE</div>
+  <div class="tagline">OFFICIAL WHATSAPP GROUP LINKS</div>
 </header>
 
 <section class="panel">
-  <h2>➕ Submit Your Link</h2>
+  <h2>➕ Submit WhatsApp Group</h2>
 
   <form id="linkForm">
     <input id="linkName" type="text"
-      placeholder="Enter link name" required maxlength="80">
+      placeholder="Enter group name" required maxlength="80">
 
     <input id="linkUrl" type="url"
-      placeholder="https://example.com" required>
+      placeholder="https://chat.whatsapp.com/..." required>
 
-    <select id="linkCategory" required>
-      <option value="">Select category</option>
-      <option value="Website">Website</option>
-      <option value="Telegram">Telegram</option>
-      <option value="WhatsApp">WhatsApp</option>
-      <option value="Social Media">Social Media</option>
-      <option value="Other">Other</option>
-    </select>
-
-    <button class="submit-btn" type="submit">
-      SUBMIT LINK
+    <button class="submit-btn" id="submitBtn" type="submit">
+      SUBMIT GROUP
     </button>
   </form>
 
@@ -176,12 +166,12 @@ footer {
 </section>
 
 <section class="panel">
-  <h2>🌐 Official Links</h2>
+  <h2>🌐 WhatsApp Groups</h2>
 
   <input class="search" id="searchInput"
-    type="search" placeholder="Search links...">
+    type="search" placeholder="Search groups...">
 
-  <div id="linksList">Loading links...</div>
+  <div id="linksList">Loading groups...</div>
 
   <div id="pagination">
     <button id="prevBtn" type="button">Previous</button>
@@ -197,25 +187,38 @@ footer {
 </div>
 
 <script>
-const SUPABASE_URL = "https://ipmmahpdcpnsryquvjcj.supabase.co";
+const SUPABASE_URL =
+  "https://ipmmahpdcpnsryquvjcj.supabase.co";
 
-// Replace this with your Supabase Publishable Key
-const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_2z5s3SZGOWRd_TwvuAe9eA_YmsmykMD";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
- "sb_publishable_2z5s3SZGOWRd_TwvuAe9eA_YmsmykMD"
+  SUPABASE_PUBLISHABLE_KEY
 );
 
 const linksList = document.getElementById("linksList");
 const searchInput = document.getElementById("searchInput");
 const message = document.getElementById("message");
+const submitBtn = document.getElementById("submitBtn");
 
 let currentPage = 1;
 const perPage = 10;
 
+function isWhatsAppGroup(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" &&
+      parsed.hostname === "chat.whatsapp.com" &&
+      /^\/[A-Za-z0-9]+\/?$/.test(parsed.pathname);
+  } catch {
+    return false;
+  }
+}
+
 async function loadLinks() {
-  linksList.textContent = "Loading links...";
+  linksList.textContent = "Loading groups...";
 
   const search = searchInput.value.trim();
   const from = (currentPage - 1) * perPage;
@@ -227,6 +230,7 @@ async function loadLinks() {
       count: "exact"
     })
     .eq("status", "approved")
+    .eq("category", "WhatsApp Groups")
     .order("created_at", { ascending: false })
     .range(from, to);
 
@@ -237,7 +241,7 @@ async function loadLinks() {
   const { data, error, count } = await query;
 
   if (error) {
-    linksList.textContent = "Unable to load links. Please try again.";
+    linksList.textContent = "Unable to load groups. Please try again.";
     console.error(error);
     return;
   }
@@ -245,7 +249,7 @@ async function loadLinks() {
   linksList.replaceChildren();
 
   if (!data || data.length === 0) {
-    linksList.textContent = "No approved links found.";
+    linksList.textContent = "No WhatsApp groups found.";
   } else {
     data.forEach(link => {
       const card = document.createElement("div");
@@ -260,11 +264,11 @@ async function loadLinks() {
 
       const category = document.createElement("div");
       category.className = "link-category";
-      category.textContent = link.category || "Other";
+      category.textContent = "WhatsApp Group";
 
       const open = document.createElement("a");
       open.className = "open-link";
-      open.textContent = "OPEN";
+      open.textContent = "JOIN GROUP";
       open.href = link.url;
       open.target = "_blank";
       open.rel = "noopener noreferrer";
@@ -276,6 +280,7 @@ async function loadLinks() {
   }
 
   const totalPages = Math.max(1, Math.ceil((count || 0) / perPage));
+
   document.getElementById("pageInfo").textContent =
     `Page ${currentPage} of ${totalPages}`;
 
@@ -284,43 +289,59 @@ async function loadLinks() {
     currentPage >= totalPages;
 }
 
-document.getElementById("linkForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
+document.getElementById("linkForm").addEventListener(
+  "submit", async (event) => {
+    event.preventDefault();
 
-  const name = document.getElementById("linkName").value.trim();
-  const url = document.getElementById("linkUrl").value.trim();
-  const category = document.getElementById("linkCategory").value;
+    const name = document.getElementById("linkName").value.trim();
+    const url = document.getElementById("linkUrl").value.trim();
 
-  let validUrl;
-  try {
-    validUrl = new URL(url);
-  } catch {
-    message.textContent = "Please enter a valid link.";
-    return;
+    if (!name) {
+      message.textContent = "Please enter group name.";
+      return;
+    }
+
+    if (!isWhatsAppGroup(url)) {
+      message.textContent =
+        "Only valid WhatsApp group invite links are allowed.";
+      return;
+    }
+
+    submitBtn.disabled = true;
+    message.textContent = "Submitting group...";
+
+    try {
+      const { error } = await supabaseClient
+        .from("links")
+        .insert([{
+          name,
+          url: new URL(url).href,
+          category: "WhatsApp Groups"
+        }]);
+
+      if (error) {
+        message.textContent = error.code === "23505"
+          ? "This group link has already been submitted."
+          : "Submission failed. Please try again.";
+        console.error(error);
+        return;
+      }
+
+      message.textContent =
+        "Group added successfully! It is now available.";
+
+      event.target.reset();
+      currentPage = 1;
+      await loadLinks();
+
+    } catch (error) {
+      message.textContent = "Something went wrong. Please try again.";
+      console.error(error);
+    } finally {
+      submitBtn.disabled = false;
+    }
   }
-
-  if (!["http:", "https:"].includes(validUrl.protocol)) {
-    message.textContent = "Only HTTP and HTTPS links are allowed.";
-    return;
-  }
-
-  message.textContent = "Submitting...";
-
-  const { error } = await supabaseClient
-    .from("links")
-    .insert([{ name, url: validUrl.href, category }]);
-
-  if (error) {
-    message.textContent = error.code === "23505"
-      ? "This link has already been submitted."
-      : "Submission failed. Please try again.";
-    console.error(error);
-    return;
-  }
-
-  message.textContent = "Link submitted! It will appear after approval.";
-  event.target.reset();
-});
+);
 
 searchInput.addEventListener("input", () => {
   currentPage = 1;
